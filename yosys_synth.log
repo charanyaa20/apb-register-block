@@ -1,0 +1,285 @@
+1. Executing Verilog-2005 frontend: design.sv
+Parsing Verilog input from `design.sv' to AST representation.
+Generating RTLIL representation for module `\apb_reg_block'.
+Successfully finished Verilog frontend.
+
+-- Running command `hierarchy' --
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+-- Running command `proc' --
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 4 switch rules as full_case in process $proc$design.sv:59$19 in module apb_reg_block.
+Marked 2 switch rules as full_case in process $proc$design.sv:36$7 in module apb_reg_block.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 2 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \PRESETn in `\apb_reg_block.$proc$design.sv:36$7'.
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~7 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\apb_reg_block.$proc$design.sv:59$19'.
+     1/6: $4\PRDATA[31:0]
+     2/6: $3\PRDATA[31:0]
+     3/6: $2\PSLVERR[0:0]
+     4/6: $2\PRDATA[31:0]
+     5/6: $1\PSLVERR[0:0]
+     6/6: $1\PRDATA[31:0]
+Creating decoders for process `\apb_reg_block.$proc$design.sv:36$7'.
+     1/3: $0\reg_irq[31:0]
+     2/3: $0\reg_scratch[31:0]
+     3/3: $0\reg_ctrl[31:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\apb_reg_block.\PRDATA' from process `\apb_reg_block.$proc$design.sv:59$19'.
+No latch inferred for signal `\apb_reg_block.\PSLVERR' from process `\apb_reg_block.$proc$design.sv:59$19'.
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\apb_reg_block.\reg_ctrl' using process `\apb_reg_block.$proc$design.sv:36$7'.
+  created $adff cell `$procdff$76' with positive edge clock and negative level reset.
+Creating register for signal `\apb_reg_block.\reg_scratch' using process `\apb_reg_block.$proc$design.sv:36$7'.
+  created $adff cell `$procdff$77' with positive edge clock and negative level reset.
+Creating register for signal `\apb_reg_block.\reg_irq' using process `\apb_reg_block.$proc$design.sv:36$7'.
+  created $adff cell `$procdff$78' with positive edge clock and negative level reset.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 4 empty switches in `\apb_reg_block.$proc$design.sv:59$19'.
+Removing empty process `apb_reg_block.$proc$design.sv:59$19'.
+Found and cleaned up 3 empty switches in `\apb_reg_block.$proc$design.sv:36$7'.
+Removing empty process `apb_reg_block.$proc$design.sv:36$7'.
+Cleaned up 7 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_reg_block.
+<suppressed ~10 debug messages>
+
+-- Running command `opt' --
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_reg_block.
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb_reg_block'.
+<suppressed ~18 debug messages>
+Removed a total of 6 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \apb_reg_block..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$56.
+    dead port 2/2 on $mux $procmux$50.
+    dead port 2/2 on $mux $procmux$44.
+    dead port 2/2 on $mux $procmux$42.
+    dead port 2/2 on $mux $procmux$35.
+    dead port 2/2 on $mux $procmux$33.
+    dead port 1/2 on $mux $procmux$30.
+Removed 7 multiplexer ports.
+<suppressed ~5 debug messages>
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \apb_reg_block.
+Performed a total of 0 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb_reg_block'.
+Removed a total of 0 cells.
+
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$76 ($adff) from module apb_reg_block (D = \PWDATA, Q = \reg_ctrl).
+Adding EN signal on $procdff$77 ($adff) from module apb_reg_block (D = \PWDATA, Q = \reg_scratch).
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_reg_block..
+Removed 7 unused cells and 51 unused wires.
+<suppressed ~8 debug messages>
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_reg_block.
+
+4.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \apb_reg_block..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~3 debug messages>
+
+4.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \apb_reg_block.
+Performed a total of 0 changes.
+
+4.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb_reg_block'.
+Removed a total of 0 cells.
+
+4.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_reg_block..
+
+4.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_reg_block.
+
+4.16. Finished OPT passes. (There is nothing left to do.)
+
+-- Running command `memory' --
+
+5. Executing MEMORY pass.
+
+5.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+5.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+5.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+5.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+5.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+5.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_reg_block..
+
+5.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+5.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+5.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_reg_block..
+
+5.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+5.11. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+-- Running command `opt' --
+
+6. Executing OPT pass (performing simple optimizations).
+
+6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_reg_block.
+
+6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb_reg_block'.
+Removed a total of 0 cells.
+
+6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \apb_reg_block..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~3 debug messages>
+
+6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \apb_reg_block.
+Performed a total of 0 changes.
+
+6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb_reg_block'.
+Removed a total of 0 cells.
+
+6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_reg_block..
+
+6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_reg_block.
+
+6.9. Finished OPT passes. (There is nothing left to do.)
+
+-- Running command `fsm' --
+
+7. Executing FSM pass (extract and optimize FSM).
+
+7.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_reg_block..
+
+7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+-- Running command `opt' --
+
+8. Executing OPT pass (performing simple optimizations).
+
+8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_reg_block.
+
+8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb_reg_block'.
+Removed a total of 0 cells.
+
+8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \apb_reg_block..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~3 debug messages>
+
+8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \apb_reg_block.
+Performed a total of 0 changes.
+
+8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb_reg_block'.
+Removed a total of 0 cells.
+
+8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_reg_block..
+
+8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_reg_block.
+
+8.9. Finished OPT passes. (There is nothing left to do.)
+
+-- Writing to `synth.v' using backend `verilog' --
+
+9. Executing Verilog backend.
+
+9.1. Executing BMUXMAP pass.
+
+9.2. Executing DEMUXMAP pass.
+Dumping module `\apb_reg_block'.
+
+End of script. Logfile hash: 429c3eb6e6, CPU: user 0.09s system 0.02s, MEM: 12.10 MB peak
+Yosys 0.38+113 (git sha1 91fbd5898, clang++ 14.0.0-1ubuntu1.1 -fPIC -Os)
+Time spent: 28% 8x opt_expr (0 sec), 23% 7x opt_clean (0 sec), ...

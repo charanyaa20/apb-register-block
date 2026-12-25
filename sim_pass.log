@@ -1,0 +1,125 @@
+%Warning-WIDTHEXPAND: testbench.sv:106:9: Operator TASKREF 'check_eq' expects 32 bits on the Function Argument, but Function Argument's VARREF 'rerr' generates 1 bits.
+                                        : ... note: In instance 'tb_apb_reg_block'
+  106 |         check_eq(rerr, 1'b0, "CTRL write no err");
+      |         ^~~~~~~~
+                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=5.044
+                      ... Use "/* verilator lint_off WIDTHEXPAND */" and lint_on around source to disable this message.
+%Warning-WIDTHEXPAND: testbench.sv:106:9: Operator TASKREF 'check_eq' expects 32 bits on the Function Argument, but Function Argument's CONST '1'h0' generates 1 bits.
+                                        : ... note: In instance 'tb_apb_reg_block'
+  106 |         check_eq(rerr, 1'b0, "CTRL write no err");
+      |         ^~~~~~~~
+%Warning-WIDTHEXPAND: testbench.sv:107:9: Operator TASKREF 'check_eq' expects 32 bits on the Function Argument, but Function Argument's VARREF 'ctrl_enable' generates 1 bits.
+                                        : ... note: In instance 'tb_apb_reg_block'
+  107 |         check_eq(ctrl_enable, 1'b1, "ctrl_enable pin");
+      |         ^~~~~~~~
+%Warning-WIDTHEXPAND: testbench.sv:107:9: Operator TASKREF 'check_eq' expects 32 bits on the Function Argument, but Function Argument's CONST '1'h1' generates 1 bits.
+                                        : ... note: In instance 'tb_apb_reg_block'
+  107 |         check_eq(ctrl_enable, 1'b1, "ctrl_enable pin");
+      |         ^~~~~~~~
+%Warning-WIDTHEXPAND: testbench.sv:129:9: Operator TASKREF 'check_eq' expects 32 bits on the Function Argument, but Function Argument's VARREF 'rerr' generates 1 bits.
+                                        : ... note: In instance 'tb_apb_reg_block'
+  129 |         check_eq(rerr, 1'b1, "Bad addr PSLVERR");
+      |         ^~~~~~~~
+%Warning-WIDTHEXPAND: testbench.sv:129:9: Operator TASKREF 'check_eq' expects 32 bits on the Function Argument, but Function Argument's CONST '1'h1' generates 1 bits.
+                                        : ... note: In instance 'tb_apb_reg_block'
+  129 |         check_eq(rerr, 1'b1, "Bad addr PSLVERR");
+      |         ^~~~~~~~
+%Warning-WIDTHEXPAND: testbench.sv:132:9: Operator TASKREF 'check_eq' expects 32 bits on the Function Argument, but Function Argument's VARREF 'rerr' generates 1 bits.
+                                        : ... note: In instance 'tb_apb_reg_block'
+  132 |         check_eq(rerr, 1'b1, "Unaligned PSLVERR");
+      |         ^~~~~~~~
+%Warning-WIDTHEXPAND: testbench.sv:132:9: Operator TASKREF 'check_eq' expects 32 bits on the Function Argument, but Function Argument's CONST '1'h1' generates 1 bits.
+                                        : ... note: In instance 'tb_apb_reg_block'
+  132 |         check_eq(rerr, 1'b1, "Unaligned PSLVERR");
+      |         ^~~~~~~~
+%Warning-INITIALDLY: testbench.sv:53:18: Non-blocking assignment '<=' in initial/final block
+                                       : ... This will be executed as a blocking assignment '='!
+   53 |             PSEL <= 1'b1; PENABLE <= 1'b0; PWRITE <= 1'b1;
+      |                  ^~
+                     ... For warning description see https://verilator.org/warn/INITIALDLY?v=5.044
+                     ... Use "/* verilator lint_off INITIALDLY */" and lint_on around source to disable this message.
+%Warning-INITIALDLY: testbench.sv:53:35: Non-blocking assignment '<=' in initial/final block
+                                       : ... This will be executed as a blocking assignment '='!
+   53 |             PSEL <= 1'b1; PENABLE <= 1'b0; PWRITE <= 1'b1;
+      |                                   ^~
+%Warning-INITIALDLY: testbench.sv:53:51: Non-blocking assignment '<=' in initial/final block
+                                       : ... This will be executed as a blocking assignment '='!
+   53 |             PSEL <= 1'b1; PENABLE <= 1'b0; PWRITE <= 1'b1;
+      |                                                   ^~
+%Warning-INITIALDLY: testbench.sv:54:19: Non-blocking assignment '<=' in initial/final block
+                                       : ... This will be executed as a blocking assignment '='!
+   54 |             PADDR <= addr; PWDATA <= data;
+      |                   ^~
+%Warning-INITIALDLY: testbench.sv:54:35: Non-blocking assignment '<=' in initial/final block
+                                       : ... This will be executed as a blocking assignment '='!
+   54 |             PADDR <= addr; PWDATA <= data;
+      |                                   ^~
+%Warning-INITIALDLY: testbench.sv:57:21: Non-blocking assignment '<=' in initial/final block
+                                       : ... This will be executed as a blocking assignment '='!
+   57 |             PENABLE <= 1'b1;
+      |                     ^~
+%Warning-INITIALDLY: testbench.sv:61:18: Non-blocking assignment '<=' in initial/final block
+                                       : ... This will be executed as a blocking assignment '='!
+   61 |             PSEL <= 1'b0; PENABLE <= 1'b0; PWRITE <= 1'b0;
+      |                  ^~
+%Warning-INITIALDLY: testbench.sv:61:35: Non-blocking assignment '<=' in initial/final block
+                                       : ... This will be executed as a blocking assignment '='!
+   61 |             PSEL <= 1'b0; PENABLE <= 1'b0; PWRITE <= 1'b0;
+      |                                   ^~
+%Warning-INITIALDLY: testbench.sv:61:51: Non-blocking assignment '<=' in initial/final block
+                                       : ... This will be executed as a blocking assignment '='!
+   61 |             PSEL <= 1'b0; PENABLE <= 1'b0; PWRITE <= 1'b0;
+      |                                                   ^~
+%Warning-INITIALDLY: testbench.sv:68:18: Non-blocking assignment '<=' in initial/final block
+                                       : ... This will be executed as a blocking assignment '='!
+   68 |             PSEL <= 1'b1; PENABLE <= 1'b0; PWRITE <= 1'b0;
+      |                  ^~
+%Warning-INITIALDLY: testbench.sv:68:35: Non-blocking assignment '<=' in initial/final block
+                                       : ... This will be executed as a blocking assignment '='!
+   68 |             PSEL <= 1'b1; PENABLE <= 1'b0; PWRITE <= 1'b0;
+      |                                   ^~
+%Warning-INITIALDLY: testbench.sv:68:51: Non-blocking assignment '<=' in initial/final block
+                                       : ... This will be executed as a blocking assignment '='!
+   68 |             PSEL <= 1'b1; PENABLE <= 1'b0; PWRITE <= 1'b0;
+      |                                                   ^~
+%Warning-INITIALDLY: testbench.sv:69:19: Non-blocking assignment '<=' in initial/final block
+                                       : ... This will be executed as a blocking assignment '='!
+   69 |             PADDR <= addr;
+      |                   ^~
+%Warning-INITIALDLY: testbench.sv:72:21: Non-blocking assignment '<=' in initial/final block
+                                       : ... This will be executed as a blocking assignment '='!
+   72 |             PENABLE <= 1'b1;
+      |                     ^~
+%Warning-INITIALDLY: testbench.sv:77:18: Non-blocking assignment '<=' in initial/final block
+                                       : ... This will be executed as a blocking assignment '='!
+   77 |             PSEL <= 1'b0; PENABLE <= 1'b0;
+      |                  ^~
+%Warning-INITIALDLY: testbench.sv:77:35: Non-blocking assignment '<=' in initial/final block
+                                       : ... This will be executed as a blocking assignment '='!
+   77 |             PSEL <= 1'b0; PENABLE <= 1'b0;
+      |                                   ^~
+%Warning-INITIALDLY: testbench.sv:120:34: Non-blocking assignment '<=' in initial/final block
+                                        : ... This will be executed as a blocking assignment '='!
+  120 |         @(posedge PCLK); irq_set <= 32'h0000_0005;
+      |                                  ^~
+%Warning-INITIALDLY: testbench.sv:121:34: Non-blocking assignment '<=' in initial/final block
+                                        : ... This will be executed as a blocking assignment '='!
+  121 |         @(posedge PCLK); irq_set <= 32'h0000_0000;
+      |                                  ^~
+- V e r i l a t i o n   R e p o r t: Verilator 5.044 2026-01-01 rev v5.044
+- Verilator: Built from 0.050 MB sources in 3 modules, into 0.096 MB in 10 C++ files needing 0.001 MB
+- Verilator: Walltime 7.387 s (elab=0.002, cvt=0.016, bld=7.355); cpu 0.032 s on 8 threads; alloced 31.297 MB
+[PASS] CTRL write no err
+[PASS] ctrl_enable pin
+[PASS] SCRATCH readback
+[PASS] STATUS RO
+[PASS] IRQ W1C
+[PASS] Bad addr PSLVERR
+[PASS] Unaligned PSLVERR
+DONE: PASS=7 FAIL=0
+- testbench.sv:135: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.044 2026-01-01
+- Verilator: $finish at 290ns; walltime 0.000 s; speed 741.690 us/s
+- Verilator: cpu 0.000 s on 1 threads; alloced 7 MB
+Finding VCD file...
+./apb_reg_block.vcd
